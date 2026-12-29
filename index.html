@@ -62,6 +62,7 @@
                 </a>
                 <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                     <a href="#" class="text-brand-white hover:text-brand-white transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-brand-white after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left">Inicio</a>
+                    <a href="#emprendimientos" class="text-brand-white hover:text-brand-white transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-brand-white after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left">Emprendimientos</a>
                     <a href="#propiedades" class="text-brand-white hover:text-brand-white transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-brand-white after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left">Propiedades</a>
                     <a href="#tasaciones" class="text-brand-white hover:text-brand-white transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-brand-white after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left">Tasaciones</a>
                     <a href="#contacto" class="text-brand-white hover:text-brand-white transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-brand-white after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left">Contacto</a>
@@ -78,6 +79,7 @@
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 absolute w-full shadow-2xl left-0 top-full">
             <div class="px-4 py-4 space-y-2">
                 <a href="#" class="mobile-link block px-4 py-3 text-base font-medium text-brand-blue hover:bg-slate-50 hover:pl-6 transition-all rounded-md border-l-4 border-transparent hover:border-brand-blue">Inicio</a>
+                <a href="#emprendimientos" class="mobile-link block px-4 py-3 text-base font-medium text-brand-blue hover:bg-slate-50 hover:pl-6 transition-all rounded-md border-l-4 border-transparent hover:border-brand-blue">Emprendimientos</a>
                 <a href="#propiedades" class="mobile-link block px-4 py-3 text-base font-medium text-brand-blue hover:bg-slate-50 hover:pl-6 transition-all rounded-md border-l-4 border-transparent hover:border-brand-blue">Propiedades</a>
                 <a href="#tasaciones" class="mobile-link block px-4 py-3 text-base font-medium text-brand-blue hover:bg-slate-50 hover:pl-6 transition-all rounded-md border-l-4 border-transparent hover:border-brand-blue">Tasaciones</a>
                 <a href="#contacto" class="mobile-link block px-4 py-3 text-base font-medium text-brand-blue hover:bg-slate-50 hover:pl-6 transition-all rounded-md border-l-4 border-transparent hover:border-brand-blue">Contacto</a> 
@@ -153,6 +155,143 @@
                     </div>
                 </div>
                 
+            </div>
+        </div>
+    </section>
+
+    <!------------------- EMPRENDIMIENTOS (ESTILO SHOWCASE PANORÁMICO) ----------------------->
+    <section id="emprendimientos" class="min-h-[calc(100dvh-5rem)] md:min-h-[calc(100dvh-6rem)] flex flex-col justify-center py-6 md:py-8 bg-white border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center mb-8 md:mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#1e2e4d] mb-2">Inversiones y Emprendimientos</h2>
+                <p class="text-[#7a8a9e] text-sm md:text-base">Desarrollos en pozo con ficha técnica, brochure y asesoramiento directo.</p>
+            </div>
+
+            <!-- Selector rápido de los 5 proyectos -->
+            <div class="flex items-center sm:justify-center gap-2 mb-6 overflow-x-auto pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0" id="emprendimientos-tabs">
+                <button type="button" data-emp-slide="0" class="emp-tab flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-[#1e2e4d] text-white transition-colors cursor-pointer">Dome Cerviño</button>
+                <button type="button" data-emp-slide="1" class="emp-tab flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-[#1e2e4d] hover:bg-slate-200 transition-colors cursor-pointer">Dome Torre Arcos</button>
+                <button type="button" data-emp-slide="2" class="emp-tab flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-[#1e2e4d] hover:bg-slate-200 transition-colors cursor-pointer">Dome Torre Beruti</button>
+                <button type="button" data-emp-slide="3" class="emp-tab flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-[#1e2e4d] hover:bg-slate-200 transition-colors cursor-pointer">Cabello Residence</button>
+                <button type="button" data-emp-slide="4" class="emp-tab flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-[#1e2e4d] hover:bg-slate-200 transition-colors cursor-pointer">Suite &amp; Residences</button>
+            </div>
+
+            <!-- Showcase panorámico -->
+            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-gray-100 bg-[#1e2e4d] group">
+                <div id="emp-showcase-track" class="flex transition-transform duration-300 ease-out transform-gpu will-change-transform">
+
+                    <!-- 1. Dome Cerviño Boulevard -->
+                    <div class="w-full flex-shrink-0 relative h-[340px] sm:h-[420px] md:h-[480px]">
+                        <!-- TODO_IMAGENES_CERVINO -->
+                        <img src="img/emprendimientos/DCB/AC-013-EXT3 OP2 - PELTRE- NUEVO1.jpg" onerror="this.src='img/emprendimientos/DCB/AC-013-EXT3 OP2 - PELTRE- NUEVO1.jpg'" alt="Dome Cerviño Boulevard" decoding="async" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e2e4d]/90 via-[#1e2e4d]/40 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6 text-white">
+                            <div class="max-w-2xl">
+                                <span class="inline-block bg-[#1e2e4d]/70 border border-white/30 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded mb-3">
+                                    ADN Developers · Entrega: Med. 2028
+                                </span>
+                                <h3 class="text-2xl sm:text-4xl font-bold tracking-tight mb-1">Dome Cerviño Boulevard</h3>
+                                <p class="text-blue-100 text-xs sm:text-sm"><i class="fas fa-map-marker-alt mr-1.5"></i>Palermo</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="abrirModal('modal-dome-cervino')" class="bg-white text-[#1e2e4d] hover:bg-slate-100 font-semibold px-5 py-3 rounded-lg text-sm shadow-lg transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer">
+                                    Ver más <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Dome Torre Arcos -->
+                    <div class="w-full flex-shrink-0 relative h-[340px] sm:h-[420px] md:h-[480px]">
+                        <!-- TODO_IMAGENES_ARCOS -->
+                        <img src="img/emprendimientos/DTA/Aereo Peatonal.png" onerror="this.src='img/emprendimientos/DTA/Aereo Peatonal.png'" alt="Dome Torre Arcos" decoding="async" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e2e4d]/90 via-[#1e2e4d]/40 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6 text-white">
+                            <div class="max-w-2xl">
+                                <span class="inline-block bg-[#1e2e4d]/70 border border-white/30 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded mb-3">
+                                    ADN Developers · Entrega: 1° trim. 2030
+                                </span>
+                                <h3 class="text-2xl sm:text-4xl font-bold tracking-tight mb-1">Dome Torre Arcos</h3>
+                                <p class="text-blue-100 text-xs sm:text-sm"><i class="fas fa-map-marker-alt mr-1.5"></i>Belgrano</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="abrirModal('modal-dome-arcos')" class="bg-white text-[#1e2e4d] hover:bg-slate-100 font-semibold px-5 py-3 rounded-lg text-sm shadow-lg transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer">
+                                    Ver más <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Dome Torre Beruti -->
+                    <div class="w-full flex-shrink-0 relative h-[340px] sm:h-[420px] md:h-[480px]">
+                        <!-- TODO_IMAGENES_BERUTI -->
+                        <img src="img/emprendimientos/DTB/250109 - Beruti Fachada_ copy EDIT.jpg" onerror="this.src='img/emprendimientos/DTB/250109 - Beruti Fachada_ copy EDIT.jpg'" alt="Dome Torre Beruti" decoding="async" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e2e4d]/90 via-[#1e2e4d]/40 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6 text-white">
+                            <div class="max-w-2xl">
+                                <span class="inline-block bg-[#1e2e4d]/70 border border-white/30 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded mb-3">
+                                    ADN Developers · Entrega: 1° trim. 2030
+                                </span>
+                                <h3 class="text-2xl sm:text-4xl font-bold tracking-tight mb-1">Dome Torre Beruti</h3>
+                                <p class="text-blue-100 text-xs sm:text-sm"><i class="fas fa-map-marker-alt mr-1.5"></i>Palermo</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="abrirModal('modal-dome-beruti')" class="bg-white text-[#1e2e4d] hover:bg-slate-100 font-semibold px-5 py-3 rounded-lg text-sm shadow-lg transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer">
+                                    Ver más <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Dome Cabello Residence -->
+                    <div class="w-full flex-shrink-0 relative h-[340px] sm:h-[420px] md:h-[480px]">
+                        <img src="img/emprendimientos/DCR/FUERA_DCR.jpg" onerror="this.src='img/emprendimientos/DCR/FUERA_DCR2.jpg'" alt="Dome Cabello Residence" decoding="async" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e2e4d]/90 via-[#1e2e4d]/40 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6 text-white">
+                            <div class="max-w-2xl">
+                                <span class="inline-block bg-[#1e2e4d]/70 border border-white/30 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded mb-3">
+                                    En pozo · Entrega: 2° trim. 2029
+                                </span>
+                                <h3 class="text-2xl sm:text-4xl font-bold tracking-tight mb-1">Dome Cabello Residence</h3>
+                                <p class="text-blue-100 text-xs sm:text-sm"><i class="fas fa-map-marker-alt mr-1.5"></i>Palermo</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="abrirModal('modal-dome-cabello')" class="bg-white text-[#1e2e4d] hover:bg-slate-100 font-semibold px-5 py-3 rounded-lg text-sm shadow-lg transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer">
+                                    Ver más <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Dome Suite & Residences -->
+                    <div class="w-full flex-shrink-0 relative h-[340px] sm:h-[420px] md:h-[480px]">
+                        <img src="img/emprendimientos/DSR/Fachada1_DSR.jpeg" onerror="this.src='img/emprendimientos/DSR/Fachada1_DSR.jpeg'" alt="Dome Suite & Residences" decoding="async" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e2e4d]/90 via-[#1e2e4d]/40 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6 text-white">
+                            <div class="max-w-2xl">
+                                <span class="inline-block bg-[#1e2e4d]/70 border border-white/30 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded mb-3">
+                                    En construcción · Entrega: 2° trim. 2028
+                                </span>
+                                <h3 class="text-2xl sm:text-4xl font-bold tracking-tight mb-1">Dome Suite &amp; Residences</h3>
+                                <p class="text-blue-100 text-xs sm:text-sm"><i class="fas fa-map-marker-alt mr-1.5"></i>CABA</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="abrirModal('modal-dome-suites')" class="bg-white text-[#1e2e4d] hover:bg-slate-100 font-semibold px-5 py-3 rounded-lg text-sm shadow-lg transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer">
+                                    Ver más <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Flechas laterales (estilo Mieres) -->
+                <button type="button" id="emp-prev" aria-label="Anterior" class="absolute top-1/2 left-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-11 h-11 rounded-full shadow-lg flex items-center justify-center transition-all z-10 cursor-pointer">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" id="emp-next" aria-label="Siguiente" class="absolute top-1/2 right-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-11 h-11 rounded-full shadow-lg flex items-center justify-center transition-all z-10 cursor-pointer">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -602,7 +741,230 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-<!------------------- MODAL TORRES LAS PLAZAS ----------------------->
+<!------------------- MODAL DOME CERVIÑO (APILADO) ----------------------->
+    <div id="modal-dome-cervino" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-[#1e2e4d]/85" onclick="cerrarModal('modal-dome-cervino')"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[94vw] max-w-4xl max-h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <button type="button" onclick="cerrarModal('modal-dome-cervino')" class="absolute top-4 right-4 z-20 bg-white/95 hover:bg-gray-100 text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center shadow-md cursor-pointer">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="w-full h-56 sm:h-72 md:h-80 relative bg-slate-100 flex-shrink-0 carousel-container group overflow-hidden">
+                <div class="flex transition-transform duration-500 ease-out h-full carousel-track will-change-transform">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DCB/AC-013-EXT3 OP2 - PELTRE- NUEVO1.jpg.jpg" onerror="this.src='img/emprendimientos/DCB/AC-013-EXT3 OP2 - PELTRE- NUEVO1.jpg'" alt="Dome Cerviño Boulevard - Render 1" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DCB/AC-005-ESTAR-04.jpg" onerror="this.src='img/emprendimientos/DCB/AC-005-ESTAR-04.jpg'" alt="Dome Cerviño Boulevard - Render 2" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DCB/AC-007-A11DPTO-05.jpg" onerror="this.src='img/emprendimientos/DCB/AC-007-A11DPTO-05.jpg'" alt="Dome Cerviño Boulevard - Render 3" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                </div>
+                <button type="button" class="absolute top-1/2 left-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity prev-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="absolute top-1/2 right-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity next-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="p-6 md:p-8 overflow-y-auto flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="bg-[#1e2e4d] text-white text-xs font-bold px-3 py-1 rounded uppercase">En pozo</span>
+                    <span class="bg-slate-100 text-[#1e2e4d] text-xs font-bold px-3 py-1 rounded uppercase">ADN Developers</span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-[#1e2e4d]">Dome Cerviño Boulevard</h3>
+                <p class="text-[#7a8a9e] text-sm font-medium mb-4"><i class="fas fa-map-marker-alt mr-1.5"></i>Cerviño 3941 · Entrega estimada: mediados de 2028</p>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                    Emprendimiento de primera categoría que cuenta con un total de 32 unidades residenciales de 3 y 4 ambientes con dependencia y parrilla distribuidas en 12 niveles.<br><br>
+                    Posee 3 niveles de subsuelos de cocheras resueltas a medio nivel. El ingreso al edificio es a través de Boulevard Cerviño con un hall de categoría retirado de la línea oficial. Además, contará con un local comercial sobre el frente del muro catalogado de protección histórica.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="brochures/DCB-Digital-Vertical Enero-v2.pdf" target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center border border-[#1e2e4d] text-[#1e2e4d] hover:bg-[#1e2e4d] hover:text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fas fa-file-pdf"></i> Brochure
+                    </a>
+                    <a href="https://wa.me/5491140927481?text=Hola%20Graciela,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20y%20el%20brochure%20de%20Dome%20Cervi%C3%B1o%20Boulevard." target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center bg-[#1e2e4d] text-white hover:bg-[#152036] font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fab fa-whatsapp text-green-400 text-base"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!------------------- MODAL DOME TORRE ARCOS (APILADO) ----------------------->
+    <div id="modal-dome-arcos" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-[#1e2e4d]/85" onclick="cerrarModal('modal-dome-arcos')"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[94vw] max-w-4xl max-h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <button type="button" onclick="cerrarModal('modal-dome-arcos')" class="absolute top-4 right-4 z-20 bg-white/95 hover:bg-gray-100 text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center shadow-md cursor-pointer">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="w-full h-56 sm:h-72 md:h-80 relative bg-slate-100 flex-shrink-0 carousel-container group overflow-hidden">
+                <div class="flex transition-transform duration-500 ease-out h-full carousel-track will-change-transform">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DTA/Aereo Peatonal.png" onerror="this.src='img/emprendimientos/DTA/Aereo Peatonal.png'" alt="Dome Torre Arcos - Render 1" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DTA/Living - Comedor Final.jpg" onerror="this.src='img/emprendimientos/DTA/Living - Comedor Final.jpg'" alt="Dome Torre Arcos - Render 2" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DTA/AIA- DEPTO PISO 4 DEPTO FRENTE.jpg" onerror="this.src='img/emprendimientos/DTA/AIA- DEPTO PISO 4 DEPTO FRENTE.jpg'" alt="Dome Torre Arcos - Render 3" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                </div>
+                <button type="button" class="absolute top-1/2 left-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity prev-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="absolute top-1/2 right-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity next-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="p-6 md:p-8 overflow-y-auto flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="bg-[#1e2e4d] text-white text-xs font-bold px-3 py-1 rounded uppercase">En pozo</span>
+                    <span class="bg-slate-100 text-[#1e2e4d] text-xs font-bold px-3 py-1 rounded uppercase">ADN Developers</span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-[#1e2e4d]">Dome Torre Arcos</h3>
+                <p class="text-[#7a8a9e] text-sm font-medium mb-4"><i class="fas fa-map-marker-alt mr-1.5"></i>Arcos 1865, Belgrano · Entrega estimada: 1er trimestre 2030</p>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                    Unidades de 2 y 3 dormitorios con o sin dependencia. Pisos con vista 360° — Elegancia y confort en el corazón de Belgrano.<br><br>
+                    Dome Torre Arcos, un exclusivo complejo residencial de 24 pisos que lleva el concepto de vida premium al siguiente nivel. Cada unidad fue diseñada para combinar la sofisticación y la funcionalidad, con terminaciones de alta gama y espacios luminosos que brindan un ambiente de serenidad y modernidad, al que se le suman increíbles vistas panorámicas de la ciudad.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="brochures/Brochure-DTA-V-v23.pdf" target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center border border-[#1e2e4d] text-[#1e2e4d] hover:bg-[#1e2e4d] hover:text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fas fa-file-pdf"></i> Brochure
+                    </a>
+                    <a href="https://wa.me/5491140927481?text=Hola%20Graciela,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20y%20el%20brochure%20de%20Dome%20Torre%20Arcos." target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center bg-[#1e2e4d] text-white hover:bg-[#152036] font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fab fa-whatsapp text-green-400 text-base"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!------------------- MODAL DOME TORRE BERUTI (APILADO) ----------------------->
+    <div id="modal-dome-beruti" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-[#1e2e4d]/85" onclick="cerrarModal('modal-dome-beruti')"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[94vw] max-w-4xl max-h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <button type="button" onclick="cerrarModal('modal-dome-beruti')" class="absolute top-4 right-4 z-20 bg-white/95 hover:bg-gray-100 text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center shadow-md cursor-pointer">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="w-full h-56 sm:h-72 md:h-80 relative bg-slate-100 flex-shrink-0 carousel-container group overflow-hidden">
+                <div class="flex transition-transform duration-500 ease-out h-full carousel-track will-change-transform">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DTB/250109 - Beruti Fachada_ copy EDIT.jpg" onerror="this.src='img/emprendimientos/DTB/250109 - Beruti Fachada_ copy EDIT.jpg'" alt="Dome Torre Beruti - Render 1" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DTB/250109 - Beruti 4 ambientes_ copy EDIT.jpg" onerror="this.src='img/emprendimientos/DTB/250109 - Beruti 4 ambientes_ copy EDIT.jpg'" alt="Dome Torre Beruti - Render 2" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DTB/250109 BER - Unidad Terraza_ copy EDIT.jpg" onerror="this.src='img/emprendimientos/DTB/250109 BER - Unidad Terraza_ copy EDIT.jpg'" alt="Dome Torre Beruti - Render 3" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                </div>
+                <button type="button" class="absolute top-1/2 left-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity prev-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="absolute top-1/2 right-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity next-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="p-6 md:p-8 overflow-y-auto flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="bg-[#1e2e4d] text-white text-xs font-bold px-3 py-1 rounded uppercase">En pozo</span>
+                    <span class="bg-slate-100 text-[#1e2e4d] text-xs font-bold px-3 py-1 rounded uppercase">ADN Developers</span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-[#1e2e4d]">Dome Torre Beruti</h3>
+                <p class="text-[#7a8a9e] text-sm font-medium mb-4"><i class="fas fa-map-marker-alt mr-1.5"></i>Beruti 4540, Palermo · Entrega estimada: 1er trimestre 2030</p>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                    Townhouses y penthouses en dúplex. Una torre que eleva el estándar de cómo vivir en la ciudad, con unidades de 2 y 3 dormitorios.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="brochures/Brochure-DTB-V-v7.pdf" target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center border border-[#1e2e4d] text-[#1e2e4d] hover:bg-[#1e2e4d] hover:text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fas fa-file-pdf"></i> Brochure
+                    </a>
+                    <a href="https://wa.me/5491140927481?text=Hola%20Graciela,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20y%20el%20brochure%20de%20Dome%20Torre%20Beruti." target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center bg-[#1e2e4d] text-white hover:bg-[#152036] font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fab fa-whatsapp text-green-400 text-base"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!------------------- MODAL DOME CABELLO RESIDENCE (APILADO) ----------------------->
+    <div id="modal-dome-cabello" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-[#1e2e4d]/85" onclick="cerrarModal('modal-dome-cabello')"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[94vw] max-w-4xl max-h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <button type="button" onclick="cerrarModal('modal-dome-cabello')" class="absolute top-4 right-4 z-20 bg-white/95 hover:bg-gray-100 text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center shadow-md cursor-pointer">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="w-full h-56 sm:h-72 md:h-80 relative bg-slate-100 flex-shrink-0 carousel-container group overflow-hidden">
+                <div class="flex transition-transform duration-300 ease-out h-full carousel-track transform-gpu will-change-transform">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DCR/FUERA_DCR.jpg" alt="Dome Cabello Residence - Fachada" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DCR/DPTO_DCR.jpg" alt="Dome Cabello Residence - Interior" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DCR/SUM_DCR.jpg" alt="Dome Cabello Residence - Amenities" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                </div>
+                <button type="button" class="absolute top-1/2 left-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity prev-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="absolute top-1/2 right-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity next-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="p-6 md:p-8 overflow-y-auto flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="bg-[#1e2e4d] text-white text-xs font-bold px-3 py-1 rounded uppercase">En pozo</span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-[#1e2e4d]">Dome Cabello Residence</h3>
+                <p class="text-[#7a8a9e] text-sm font-medium mb-4"><i class="fas fa-map-marker-alt mr-1.5"></i>Palermo Chico, CABA · Entrega estimada: 2° trimestre 2029</p>
+                <!-- DESCRIPCIÓN DEL MODAL (reemplaza el párrafo anterior) -->
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                    Ubicado en una esquina exclusiva de Palermo Chico, rodeada por un consolidado polo gastronómico y recreativo de la ciudad. El edificio ofrece 26 residencias de 3 dormitorios distribuidas en 9 niveles. Todas las unidades cuentan con palier privado y dormitorios en suite, lo que garantiza el confort y comodidad.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="brochures/DCR - Horizontal-v4.pdf" target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center border border-[#1e2e4d] text-[#1e2e4d] hover:bg-[#1e2e4d] hover:text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fas fa-file-pdf"></i> Brochure
+                    </a>
+                    <a href="https://www.zonaprop.com.ar/propiedades/dome-cabello-residence-60847489.html" target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fas fa-external-link-alt text-xs"></i> ZonaProp
+                    </a>
+                    <a href="https://wa.me/5491140927481?text=Hola%20Graciela,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Dome%20Cabello%20Residence." target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center bg-[#1e2e4d] text-white hover:bg-[#152036] font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fab fa-whatsapp text-green-400 text-base"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!------------------- MODAL DOME SUITE & RESIDENCES (APILADO) ----------------------->
+    <div id="modal-dome-suites" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-[#1e2e4d]/85" onclick="cerrarModal('modal-dome-suites')"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[94vw] max-w-4xl max-h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <button type="button" onclick="cerrarModal('modal-dome-suites')" class="absolute top-4 right-4 z-20 bg-white/95 hover:bg-gray-100 text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center shadow-md cursor-pointer">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="w-full h-56 sm:h-72 md:h-80 relative bg-slate-100 flex-shrink-0 carousel-container group overflow-hidden">
+                <div class="flex transition-transform duration-300 ease-out h-full carousel-track transform-gpu will-change-transform">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DSR/Fachada1_DSR.jpeg" alt="Dome Suite & Residences - Fachada" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DSR/res4_dsr.jpg" alt="Dome Suite & Residences - Suites" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                    <img onclick="abrirLightbox(event, this)" src="img/emprendimientos/DSR/sst_dsr.jpg" alt="Dome Suite & Residences - Amenities" loading="lazy" decoding="async" class="w-full h-full object-cover flex-shrink-0 cursor-pointer lg:cursor-default">
+                </div>
+                <button type="button" class="absolute top-1/2 left-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity prev-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="absolute top-1/2 right-4 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1e2e4d] w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity next-btn shadow-lg z-10 cursor-pointer"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="p-6 md:p-8 overflow-y-auto flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="bg-[#1e2e4d] text-white text-xs font-bold px-3 py-1 rounded uppercase">En construcción</span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-[#1e2e4d]">Dome Suite &amp; Residences</h3>
+                <p class="text-[#7a8a9e] text-sm font-medium mb-4"><i class="fas fa-map-marker-alt mr-1.5"></i>Humboldt y Paraguay, Palermo Hollywood · Entrega estimada: 2° trimestre 2028</p>
+                <!-- DESCRIPCIÓN DEL MODAL (reemplaza el párrafo anterior) -->
+                <div class="text-gray-600 text-sm leading-relaxed mb-6 space-y-3">
+                    <p>
+                        Se encuentra en la esquina de Humboldt y Paraguay, en Palermo Hollywood, a una cuadra de Av. Juan B. Justo y a dos de Av. Santa Fe.
+                    </p>
+                    <p>
+                        El edificio tiene 13 niveles y combina dos propuestas, cada una con su núcleo y sus servicios independientes:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Suites Junior, Standard y Senior:</strong> monoambientes pensados para alquiler temporario, una muy buena opción de inversión.</li>
+                        <li><strong>De Luxe de 1 dormitorio y Residence de 2 dormitorios:</strong> para vivienda permanente.</li>
+                    </ul>
+                    <p>
+                        Lobby en doble altura y 3 subsuelos de cocheras.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Reemplazá "brochures/" por el nombre exacto del PDF de DSR que conseguiste -->
+                    <a href="brochures/DSR - Digital - Vertical-v4.pdf" target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center border border-[#1e2e4d] text-[#1e2e4d] hover:bg-[#1e2e4d] hover:text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fas fa-file-pdf"></i> Brochure
+                    </a>
+                    <a href="https://www.zonaprop.com.ar/propiedades/dome-suites-residence-60873005.html" target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fas fa-external-link-alt text-xs"></i> ZonaProp
+                    </a>
+                    <a href="https://wa.me/5491140927481?text=Hola%20Graciela,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Dome%20Suite%20%26%20Residences." target="_blank" rel="noopener noreferrer"
+                    class="sm:flex-1 text-center bg-[#1e2e4d] text-white hover:bg-[#152036] font-semibold py-3 rounded-lg flex items-center justify-center gap-2 text-sm transition-colors">
+                        <i class="fab fa-whatsapp text-green-400 text-base"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!------------------- MODAL TORRES LAS PLAZAS ----------------------->
     <div id="modal-torre-las-plazas" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
         <div class="absolute inset-0 bg-[#1e2e4d]/80 backdrop-blur-sm" onclick="cerrarModal('modal-torre-las-plazas')"></div>
         <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-5xl max-h-[90vh] lg:h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">

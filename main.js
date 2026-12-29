@@ -1,7 +1,7 @@
 // Variables globales para el visor de imágenes
 let lightboxImages = [];
 let lightboxCurrentIndex = 0;
-window.isGlobalSwiping = false; // NUEVO: Bandera para proteger el swipe
+window.isGlobalSwiping = false; // Bandera para proteger el swipe
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -22,6 +22,58 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
+    // SHOWCASE PANORÁMICO EMPRENDIMIENTOS
+    // ==========================================
+    const empTrack = document.getElementById('emp-showcase-track');
+    const empPrev = document.getElementById('emp-prev');
+    const empNext = document.getElementById('emp-next');
+    const empTabs = Array.from(document.querySelectorAll('.emp-tab'));
+
+    if (empTrack && empPrev && empNext) {
+        let empIndex = 0;
+        const empSlides = Array.from(empTrack.children);
+        const empTotal = empSlides.length;
+
+        const updateTabs = () => {
+            empTabs.forEach((tab, idx) => {
+                const active = idx === empIndex;
+                tab.classList.toggle('bg-[#1e2e4d]', active);
+                tab.classList.toggle('text-white', active);
+                tab.classList.toggle('bg-slate-100', !active);
+                tab.classList.toggle('text-[#1e2e4d]', !active);
+            });
+        };
+
+        const goToSlide = async (targetIndex) => {
+            empIndex = (targetIndex + empTotal) % empTotal;
+            const targetImg = empSlides[empIndex]?.querySelector('img');
+
+            if (targetImg && !targetImg.complete && targetImg.decode) {
+                try {
+                    await targetImg.decode();
+                } catch (_) {}
+            }
+
+            empTrack.style.transform = `translate3d(-${empIndex * 100}%, 0, 0)`;
+            updateTabs();
+
+            // Precarga suave del siguiente en segundo plano
+            const nextImg = empSlides[(empIndex + 1) % empTotal]?.querySelector('img');
+            if (nextImg && nextImg.decode) {
+                nextImg.decode().catch(() => {});
+            }
+        };
+
+        empNext.addEventListener('click', () => goToSlide(empIndex + 1));
+        empPrev.addEventListener('click', () => goToSlide(empIndex - 1));
+        empTabs.forEach((tab, idx) => {
+            tab.addEventListener('click', () => goToSlide(idx));
+        });
+
+        updateTabs();
+    }
+
+    // ==========================================
     // LOGICA DE SLIDER DE IMAGENES (HERO)
     // ==========================================
     const slider = document.getElementById('slider');
@@ -33,7 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalSlides = slider.children.length;
 
         const updateSlider = () => {
-            // CORRECCIÓN: Se agregó el asterisco de multiplicación (*)
             slider.style.transform = `translateX(-${currentIndex * 100}%)`;
         };
 
@@ -52,9 +103,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // LOGICA DE CAROUSEL DE IMAGENES (Fichas y Modales)
     // ==========================================
     const carousels = document.querySelectorAll('.carousel-container');
-        
+
     carousels.forEach(carousel => {
         const track = carousel.querySelector('.carousel-track');
+        if (!track) return;
+
         const slides = Array.from(track.children);
         const nextBtn = carousel.querySelector('.next-btn');
         const prevBtn = carousel.querySelector('.prev-btn');
@@ -62,11 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const updateCarousel = () => {
             const width = carousel.getBoundingClientRect().width;
-            // CORRECCIÓN: Se agregó el asterisco de multiplicación (*)
             track.style.transform = `translateX(-${currentIndex * width}px)`;
         };
 
-        // Lógica de botones de escritorio
         if (nextBtn && prevBtn && slides.length > 1) {
             nextBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -79,29 +130,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentIndex = (currentIndex - 1 + slides.length) % slides.length;
                 updateCarousel();
             });
-            
+
             window.addEventListener('resize', updateCarousel);
         }
 
-        // ==========================================
-        // LÓGICA TÁCTIL (Aplicada al CAROUSEL, no al track)
-        // ==========================================
+        // Lógica táctil aplicada al CAROUSEL
         let startX = 0;
-        
+
         carousel.addEventListener('touchstart', (e) => {
             startX = e.touches[0].clientX;
-            window.isGlobalSwiping = false; 
-        }, {passive: true});
+            window.isGlobalSwiping = false;
+        }, { passive: true });
 
         carousel.addEventListener('touchmove', (e) => {
-            let currentX = e.touches[0].clientX;
+            const currentX = e.touches[0].clientX;
             if (Math.abs(startX - currentX) > 10) {
                 window.isGlobalSwiping = true;
             }
-        }, {passive: true});
+        }, { passive: true });
 
         carousel.addEventListener('touchend', (e) => {
-            let endX = e.changedTouches[0].clientX;
+            const endX = e.changedTouches[0].clientX;
             const umbral = 40;
             const diferencia = startX - endX;
 
@@ -132,16 +181,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     const lightboxTouchArea = document.getElementById('lightbox-touch-area');
 
-    if(lightboxTouchArea) {
+    if (lightboxTouchArea) {
         let lbStartX = 0;
-        
+
         lightboxTouchArea.addEventListener('touchstart', (e) => {
             lbStartX = e.touches[0].clientX;
-        }, {passive: true});
+        }, { passive: true });
 
         lightboxTouchArea.addEventListener('touchend', (e) => {
-            let lbEndX = e.changedTouches[0].clientX;
-            let diff = lbStartX - lbEndX;
+            const lbEndX = e.changedTouches[0].clientX;
+            const diff = lbStartX - lbEndX;
 
             if (Math.abs(diff) > 40 && lightboxImages.length > 1) {
                 if (diff > 0) {
@@ -154,21 +203,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    emailjs.init("CdLb5SWx4R2_52mgO"); 
+    // ==========================================
+    // EMAILJS - FORMULARIO TASACIONES
+    // ==========================================
+    if (typeof emailjs !== 'undefined') {
+        emailjs.init('CdLb5SWx4R2_52mgO');
+    }
 
     const formTasacion = document.getElementById('form-tasacion');
 
-        if(formTasacion) {
-            formTasacion.addEventListener('submit', function(e) {
-                e.preventDefault(); 
+    if (formTasacion) {
+        formTasacion.addEventListener('submit', function (e) {
+            e.preventDefault();
 
-                const btnSubmit = this.querySelector('button[type="submit"]');
-                const textoOriginal = btnSubmit.innerHTML;
-                
-                btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-                btnSubmit.disabled = true;
+            const btnSubmit = this.querySelector('button[type="submit"]');
+            const textoOriginal = btnSubmit.innerHTML;
 
-            const serviceID = 'service_a9snkcm'; 
+            btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            btnSubmit.disabled = true;
+
+            const serviceID = 'service_a9snkcm';
             const templateID = 'template_2j078qk';
 
             emailjs.sendForm(serviceID, templateID, this)
@@ -183,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     mensajeExito.innerHTML = 'Gracias por contactarte con Graciela Ramos. Recibimos tu solicitud y nos comunicaremos con vos a la brevedad.';
 
                     const msjPrevio = document.getElementById('mensaje-exito');
-                    if(msjPrevio) msjPrevio.remove();
+                    if (msjPrevio) msjPrevio.remove();
 
                     formTasacion.appendChild(mensajeExito);
                     setTimeout(() => mensajeExito.classList.remove('opacity-0'), 10);
@@ -205,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     btnSubmit.innerHTML = '<i class="fas fa-times"></i> Error al enviar';
                     btnSubmit.classList.add('bg-red-500', 'hover:bg-red-600');
                     btnSubmit.classList.remove('bg-[#1e2e4d]', 'hover:bg-[#152036]');
-                    
+
                     setTimeout(() => {
                         btnSubmit.innerHTML = textoOriginal;
                         btnSubmit.disabled = false;
@@ -222,8 +276,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // FUNCIONES GLOBALES
 // ==========================================
 function abrirModal(id) {
+    if (window.isGlobalSwiping) return;
     const modal = document.getElementById(id);
-    if(!modal) return;
+    if (!modal) return;
     modal.classList.remove('hidden');
     setTimeout(() => {
         modal.classList.remove('opacity-0');
@@ -233,7 +288,7 @@ function abrirModal(id) {
 
 function cerrarModal(id) {
     const modal = document.getElementById(id);
-    if(!modal) return;
+    if (!modal) return;
     modal.classList.add('opacity-0');
     setTimeout(() => {
         modal.classList.add('hidden');
@@ -242,28 +297,27 @@ function cerrarModal(id) {
 }
 
 function abrirLightbox(e, imgElement) {
-    // BLOQUEO: Si el usuario movió el dedo (swipe), NO abrimos la foto.
     if (window.isGlobalSwiping) {
         e.stopPropagation();
         e.preventDefault();
         return;
     }
 
-    if (window.innerWidth >= 1024) return; // Exclusivo mobile
+    if (window.innerWidth >= 1024) return;
     e.stopPropagation();
 
     const track = imgElement.closest('.carousel-track');
     if (!track) return;
 
     const imgs = Array.from(track.querySelectorAll('img'));
-    
+
     lightboxImages = imgs.map(img => img.src);
     lightboxCurrentIndex = imgs.indexOf(imgElement);
 
     actualizarImagenLightbox();
 
     const lightbox = document.getElementById('mobile-lightbox');
-    if(lightbox) {
+    if (lightbox) {
         lightbox.classList.remove('hidden');
         setTimeout(() => lightbox.classList.remove('opacity-0'), 10);
     }
@@ -277,9 +331,9 @@ function actualizarImagenLightbox() {
 }
 
 function cerrarLightbox(e) {
-    if(e) e.stopPropagation();
+    if (e) e.stopPropagation();
     const lightbox = document.getElementById('mobile-lightbox');
-    if(lightbox) {
+    if (lightbox) {
         lightbox.classList.add('opacity-0');
         setTimeout(() => lightbox.classList.add('hidden'), 300);
     }
