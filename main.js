@@ -37,10 +37,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const updateTabs = () => {
             empTabs.forEach((tab, idx) => {
                 const active = idx === empIndex;
+
+                tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+
                 tab.classList.toggle('bg-[#1e2e4d]', active);
                 tab.classList.toggle('text-white', active);
+                tab.classList.toggle('shadow-sm', active);
+
                 tab.classList.toggle('bg-slate-100', !active);
                 tab.classList.toggle('text-[#1e2e4d]', !active);
+                tab.classList.toggle('hover:bg-slate-200', !active);
             });
         };
 
